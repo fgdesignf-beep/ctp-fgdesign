@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>CTP — Controle de Tráfego Pago · FG Design</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#1db300;--green2:#3dff1a;--green3:#0a7a00;--dark:#0a0a0a;--dark2:#111;--border:#1a2e1a;--border2:#141f14;--muted:#3a5c3a;--text:#e0ece0;--text-dim:#3a503a;--done-bg:#091509;--inactive:#0d0d0d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#060606;font-family:'Exo 2',sans-serif;min-height:100vh;background-image:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(29,179,0,.07) 0%,transparent 60%)}
+#sync-badge{position:fixed;top:12px;right:12px;z-index:999;display:flex;align-items:center;gap:6px;background:#0d0d0d;border:1px solid #1a2e1a;color:#3a5c3a;font-family:'Rajdhani',sans-serif;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:6px 14px;border-radius:20px;transition:all .3s}
+#sync-badge .dot{width:7px;height:7px;border-radius:50%;background:#252525;transition:background .3s}
+#sync-badge.online{border-color:#1a3a1a;color:var(--green)}
+#sync-badge.online .dot{background:var(--green);animation:pulse 2s infinite;box-shadow:0 0 6px var(--green)}
+#sync-badge.saving .dot{background:#e67e22}
+#sync-badge.offline .dot{background:#c0392b}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.page{max-width:1140px;margin:0 auto;background:var(--dark2);min-height:100vh;box-shadow:0 8px 48px rgba(0,0,0,.7);border:1px solid var(--border)}
+@media(min-width:768px){.page{margin:20px auto;min-height:auto;border-radius:10px;overflow:hidden}}
+.top-bar{background:var(--dark);padding:18px 20px 16px;display:flex;flex-direction:column;gap:14px;border-bottom:1px solid var(--green3);position:relative}
+.top-bar::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--green2),transparent);opacity:.4}
+@media(min-width:640px){.top-bar{flex-direction:row;align-items:center;justify-content:space-between;padding:20px 32px 18px}}
+.logo-wrap{display:flex;align-items:center;gap:14px}
+.fg-logo{height:38px;width:auto;flex-shrink:0}
+.app-title{margin-top:8px;display:flex;align-items:baseline;gap:8px}
+.app-title .ctp{font-family:'Rajdhani',sans-serif;font-size:1.6rem;font-weight:700;letter-spacing:.1em;color:#fff}
+.app-title .ctp-sub{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{font-family:'Rajdhani',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:9px 20px;border-radius:5px;cursor:pointer;border:none;transition:all .2s;white-space:nowrap}
+.btn-green{background:linear-gradient(135deg,var(--green) 0%,var(--green3) 100%);color:#000;box-shadow:0 0 14px rgba(29,179,0,.3);border:1px solid var(--green)}
+.btn-green:hover{box-shadow:0 0 24px rgba(29,179,0,.55);transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--green);border:1px solid var(--green3)}
+.btn-outline:hover{border-color:var(--green);background:rgba(29,179,0,.08);transform:translateY(-1px)}
+.btn-ghost{background:#151515;color:#444;border:1px solid #202020;padding:9px 14px}
+.btn-ghost:hover{color:#777;border-color:#333}
+.btn-danger{background:transparent;color:#c0392b;border:1px solid #3a1515}
+.btn-danger:hover{background:rgba(192,57,43,.12);border-color:#c0392b;transform:translateY(-1px)}
+.btn-edit{background:rgba(29,179,0,.1);color:var(--green);border:1px solid var(--green3)}
+.btn-edit:hover{background:rgba(29,179,0,.2);transform:translateY(-1px)}
+.progress-bar-wrap{background:#080808;padding:10px 20px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--border)}
+@media(min-width:640px){.progress-bar-wrap{padding:10px 32px}}
+.progress-track{flex:1;height:3px;background:#1a1a1a;border-radius:2px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--green3),var(--green2));border-radius:2px;transition:width .5s ease;box-shadow:0 0 8px var(--green)}
+.progress-label{font-family:'Rajdhani',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.progress-label strong{color:var(--green)}
+.stats-bar{background:#0c0c0c;display:flex;flex-wrap:wrap;border-bottom:1px solid var(--border)}
+.stat{flex:1;min-width:90px;padding:10px 20px;border-right:1px solid var(--border)}
+.stat:last-child{border-right:none}
+.stat-label{font-family:'Rajdhani',sans-serif;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim);font-weight:600}
+.stat-value{font-family:'Rajdhani',sans-serif;font-size:1.15rem;font-weight:700;color:var(--green);margin-top:1px;text-shadow:0 0 10px rgba(29,179,0,.35)}
+/* DESKTOP */
+.desktop-view{display:none}
+@media(min-width:768px){.desktop-view{display:block}.mobile-view{display:none}}
+.table-head{display:grid;grid-template-columns:210px repeat(4,1fr);background:#0d0d0d;border-bottom:1px solid var(--green3)}
+.th{padding:11px 14px;font-family:'Rajdhani',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);border-right:1px solid var(--border)}
+.th:first-child{color:var(--green);font-size:.68rem}.th:last-child{border-right:none}
+.th .wn{display:block;font-size:1.15rem;color:var(--green);letter-spacing:0;line-height:1;text-shadow:0 0 8px rgba(29,179,0,.45)}
+.client-row{display:grid;grid-template-columns:210px repeat(4,1fr);border-bottom:1px solid var(--border2);transition:background .15s;animation:rowIn .35s ease both}
+@keyframes rowIn{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+.client-row:hover{background:#141414}
+.client-row.all-done .client-name-cell{background:var(--done-bg);border-left:2px solid var(--green);box-shadow:inset 2px 0 10px rgba(29,179,0,.1)}
+.client-name-cell{padding:12px 16px;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--border);background:#0f0f0f;transition:background .2s}
+.client-name-cell strong{font-family:'Rajdhani',sans-serif;font-size:.9rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--text);line-height:1.2}
+.tag{display:inline-block;margin-top:4px;font-family:'Rajdhani',sans-serif;font-size:.58rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:2px 7px;border-radius:3px;width:fit-content;background:rgba(29,179,0,.1);color:var(--green);border:1px solid var(--green3)}
+.week-cell{padding:10px 12px;border-right:1px solid var(--border2);display:flex;flex-direction:column;gap:7px}
+.week-cell:last-child{border-right:none}.week-cell.inactive{background:var(--inactive)}
+.checks{display:flex;gap:4px;flex-wrap:wrap}
+.ck{width:20px;height:20px;border:1px solid #252525;border-radius:3px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0;background:#0d0d0d}
+.ck:hover{border-color:var(--green);transform:scale(1.1);box-shadow:0 0 6px rgba(29,179,0,.3)}
+.ck.checked{background:var(--green);border-color:var(--green);box-shadow:0 0 8px rgba(29,179,0,.4)}
+.ck.checked::after{content:'';width:10px;height:6px;border-left:2px solid #000;border-bottom:2px solid #000;transform:rotate(-45deg) translate(1px,-1px)}
+.cell-info{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.traffic-label{font-family:'Rajdhani',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim)}
+.valor{font-family:'Rajdhani',sans-serif;font-size:.9rem;font-weight:700;color:var(--green);white-space:nowrap;text-shadow:0 0 8px rgba(29,179,0,.3)}
+.week-cell.inactive .valor,.week-cell.inactive .traffic-label{color:#1a1a1a}
+.totals-row{display:grid;grid-template-columns:210px repeat(4,1fr);background:#080808;border-top:1px solid var(--green3)}
+.totals-label{padding:12px 16px;font-family:'Rajdhani',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--text-dim);display:flex;align-items:center}
+.totals-cell{padding:12px 14px;border-right:1px solid var(--border)}.totals-cell:last-child{border-right:none}
+.t-count{font-family:'Rajdhani',sans-serif;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);font-weight:600}
+.t-val{font-family:'Rajdhani',sans-serif;font-size:1.15rem;font-weight:700;color:var(--green);text-shadow:0 0 10px rgba(29,179,0,.35)}
+/* MOBILE */
+.mobile-view{display:block}
+.m-client-card{border-bottom:1px solid var(--border2);animation:rowIn .3s ease both}
+.m-client-header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:#0f0f0f;cursor:pointer;border-left:2px solid transparent;transition:all .2s;gap:10px;-webkit-tap-highlight-color:transparent}
+.m-client-header.done{background:var(--done-bg);border-color:var(--green)}
+.m-client-name{font-family:'Rajdhani',sans-serif;font-size:1rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text)}
+.m-tag{font-size:.56rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:2px 6px;border-radius:3px;background:rgba(29,179,0,.1);color:var(--green);border:1px solid var(--green3);margin-left:6px}
+.m-arrow{font-size:.75rem;color:var(--muted);transition:transform .25s;flex-shrink:0}
+.m-client-header.open .m-arrow{transform:rotate(180deg)}
+.m-weeks{display:none;background:#0a0a0a;padding:0 16px 12px}.m-weeks.open{display:block}
+.m-week-row{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-bottom:1px solid var(--border2)}.m-week-row:last-child{border-bottom:none}
+.m-week-label{font-family:'Rajdhani',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green);width:26px;flex-shrink:0;padding-top:5px;text-shadow:0 0 8px rgba(29,179,0,.4)}
+.m-week-content{flex:1}.m-checks{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:7px}
+.ck-m{width:30px;height:30px;border:1px solid #252525;border-radius:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0;background:#0d0d0d;-webkit-tap-highlight-color:transparent}
+.ck-m:active{transform:scale(.88)}.ck-m.checked{background:var(--green);border-color:var(--green);box-shadow:0 0 10px rgba(29,179,0,.4)}
+.ck-m.checked::after{content:'';width:16px;height:9px;border-left:2.5px solid #000;border-bottom:2.5px solid #000;transform:rotate(-45deg) translate(1px,-1px)}
+.m-valor{font-family:'Rajdhani',sans-serif;font-size:.88rem;font-weight:700;color:var(--green);text-shadow:0 0 8px rgba(29,179,0,.3)}
+.m-traffic{font-family:'Rajdhani',sans-serif;font-size:.62rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);margin-right:10px}
+.m-week-inactive{background:#0d0d0d;border:1px solid #181818;border-radius:4px;padding:8px 12px;font-family:'Rajdhani',sans-serif;font-size:.65rem;color:#202020;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.footer{background:#080808;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--border)}
+@media(min-width:640px){.footer{padding:14px 32px}}
+.save-ind{font-family:'Rajdhani',sans-serif;font-size:.65rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#222;transition:color .3s}
+.save-ind.saved{color:var(--green);text-shadow:0 0 8px rgba(29,179,0,.4)}
+.footer-brand{font-family:'Rajdhani',sans-serif;font-size:.62rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#1a2e1a}
+/* OVERLAYS */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:300;align-items:center;justify-content:center;padding:20px}
+.overlay.open{display:flex}
+.modal{background:#0f0f0f;border:1px solid var(--border);border-radius:10px;padding:36px 32px;max-width:380px;width:100%;text-align:center;box-shadow:0 12px 60px rgba(0,0,0,.8)}
+.modal h2{font-family:'Rajdhani',sans-serif;font-size:2rem;font-weight:700;color:#fff;letter-spacing:.06em;text-transform:uppercase}
+.modal p{font-size:.82rem;color:#444;margin:10px 0 26px;line-height:1.7}
+.modal-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn-cancel2{background:#151515;color:#444;border:1px solid #222;font-family:'Rajdhani',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:11px 24px;border-radius:5px;cursor:pointer;transition:all .2s}
+.btn-cancel2:hover{color:#888;border-color:#444}
+.btn-confirm2{background:linear-gradient(135deg,#7a0000,#c0392b);color:#fff;border:none;font-family:'Rajdhani',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:11px 24px;border-radius:5px;cursor:pointer}
+
+/* ── EDITOR PANEL ─────────────────────────────── */
+#editor-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:400;overflow-y:auto;padding:20px}
+#editor-overlay.open{display:flex;align-items:flex-start;justify-content:center}
+.editor-box{background:#0d0d0d;border:1px solid var(--border);border-radius:12px;padding:28px;max-width:720px;width:100%;margin:auto}
+.editor-box h2{font-family:'Rajdhani',sans-serif;font-size:1.6rem;font-weight:700;color:#fff;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.editor-box .ed-sub{font-size:.72rem;color:#3a5c3a;letter-spacing:.1em;text-transform:uppercase;margin-bottom:20px}
+.client-edit-row{display:flex;gap:8px;align-items:center;padding:10px 12px;border:1px solid #1a1a1a;border-radius:6px;margin-bottom:8px;background:#0a0a0a;flex-wrap:wrap}
+.client-edit-row:hover{border-color:var(--green3)}
+.ed-field{background:#111;border:1px solid #222;color:#ccc;font-family:'Exo 2',sans-serif;font-size:.8rem;padding:7px 10px;border-radius:4px;outline:none;transition:border-color .2s}
+.ed-field:focus{border-color:var(--green3)}
+.ed-name{flex:2;min-width:140px}
+.ed-valor{width:90px}
+.ed-tag{width:80px}
+.ed-weeks-label{font-family:'Rajdhani',sans-serif;font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#3a5c3a;flex-shrink:0}
+.ed-weeks{display:flex;gap:5px;align-items:center}
+.ed-week-btn{width:28px;height:28px;border-radius:4px;border:1px solid #252525;background:#0d0d0d;color:#444;font-family:'Rajdhani',sans-serif;font-size:.78rem;font-weight:700;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center}
+.ed-week-btn.active{background:var(--green);border-color:var(--green);color:#000}
+.ed-week-btn:hover{border-color:var(--green3);color:var(--green)}
+.ed-del{background:transparent;border:1px solid #2a1515;color:#553333;font-size:.9rem;padding:6px 10px;border-radius:4px;cursor:pointer;transition:all .15s;flex-shrink:0}
+.ed-del:hover{background:rgba(192,57,43,.15);border-color:#c0392b;color:#c0392b}
+.ed-add-row{display:flex;gap:8px;margin-top:14px;padding:12px;border:1px dashed #1a2e1a;border-radius:6px;flex-wrap:wrap;align-items:center}
+.ed-add-row .ed-field{flex:1;min-width:120px}
+.ed-footer{display:flex;gap:10px;margin-top:20px;justify-content:flex-end;flex-wrap:wrap}
+.btn-save-ed{background:linear-gradient(135deg,var(--green),var(--green3));color:#000;border:none;font-family:'Rajdhani',sans-serif;font-size:.9rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:12px 28px;border-radius:6px;cursor:pointer;box-shadow:0 0 16px rgba(29,179,0,.3)}
+.btn-save-ed:hover{box-shadow:0 0 28px rgba(29,179,0,.5);transform:translateY(-1px)}
+
+/* SETUP */
+#setup-screen{position:fixed;inset:0;background:#050505;z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;background-image:radial-gradient(ellipse 50% 40% at 50% 0%,rgba(29,179,0,.07) 0%,transparent 60%)}
+.setup-box{background:#0d0d0d;border:1px solid var(--border);border-radius:12px;padding:36px 32px;max-width:540px;width:100%;text-align:center}
+.setup-logo-wrap{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:18px}
+.setup-box h2{font-family:'Rajdhani',sans-serif;font-size:1.5rem;font-weight:700;color:#fff;letter-spacing:.08em;text-transform:uppercase}
+.setup-box .ctp-badge{display:inline-block;background:rgba(29,179,0,.1);border:1px solid var(--green3);color:var(--green);font-family:'Rajdhani',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:4px 14px;border-radius:20px;margin:8px auto 16px}
+.setup-box p{font-size:.8rem;color:#3a3a3a;line-height:1.7;margin-bottom:20px}
+.setup-steps{text-align:left;background:#080808;border:1px solid #181818;border-radius:8px;padding:18px 22px;margin-bottom:20px}
+.setup-steps ol{padding-left:18px}
+.setup-steps li{font-size:.78rem;color:#3a3a3a;margin-bottom:9px;line-height:1.5}
+.setup-steps li a{color:var(--green);text-decoration:none}
+.setup-steps li code{background:#111;color:#e67e22;padding:2px 6px;border-radius:3px;font-size:.72rem;border:1px solid #222}
+.setup-input{width:100%;background:#080808;border:1px solid #1e1e1e;color:#ccc;font-family:'Exo 2',sans-serif;font-size:.82rem;padding:12px 16px;border-radius:6px;outline:none;margin-bottom:12px;transition:border-color .2s}
+.setup-input:focus{border-color:var(--green3)}
+.setup-input::placeholder{color:#222}
+.btn-setup{background:linear-gradient(135deg,var(--green) 0%,var(--green3) 100%);color:#000;border:none;font-family:'Rajdhani',sans-serif;font-size:.95rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:13px 28px;border-radius:6px;cursor:pointer;width:100%;box-shadow:0 0 20px rgba(29,179,0,.25)}
+.btn-demo{background:transparent;color:#2a2a2a;border:1px solid #1a1a1a;font-family:'Rajdhani',sans-serif;font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:10px 20px;border-radius:6px;cursor:pointer;width:100%;margin-top:8px}
+.btn-demo:hover{color:#555;border-color:#2a2a2a}
+
+@media print{
+  body{background:#fff}
+  *{color:#000!important;background:#fff!important;box-shadow:none!important;text-shadow:none!important}
+  .page{margin:0;box-shadow:none;border-radius:0;border:none}
+  #sync-badge,.top-actions,.footer,.overlay,#setup-screen,#editor-overlay{display:none!important}
+  .mobile-view{display:none!important}
+  .desktop-view{display:block!important}
+  .ck{print-color-adjust:exact;-webkit-print-color-adjust:exact;border:1px solid #ccc!important}
+  .ck.checked{background:#1db300!important}
+  .valor,.t-val,.stat-value,.wn{color:#1db300!important;-webkit-text-fill-color:#1db300!important}
+}
+</style>
+</head>
+<body>
+
+<div id="setup-screen">
+  <div class="setup-box">
+    <div class="setup-logo-wrap">
+      <svg height="38" viewBox="0 0 220 60" fill="none" xmlns="http://www.w3.org/2000/svg">  <defs><linearGradient id="lg" x1="0" y1="0" x2="220" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3dff1a"/><stop offset="100%" stop-color="#0a7a00"/></linearGradient></defs>  <rect x="2" y="4" width="7" height="52" rx="2" fill="url(#lg)"/>  <rect x="2" y="4" width="28" height="8" rx="2" fill="url(#lg)"/>  <rect x="2" y="24" width="21" height="8" rx="2" fill="url(#lg)"/>  <rect x="42" y="4" width="30" height="8" rx="2" fill="url(#lg)"/>  <rect x="42" y="4" width="7" height="28" rx="2" fill="url(#lg)"/>  <rect x="42" y="50" width="30" height="8" rx="2" fill="url(#lg)"/>  <rect x="65" y="4" width="7" height="54" rx="2" fill="url(#lg)"/>  <rect x="50" y="28" width="22" height="8" rx="2" fill="url(#lg)"/>  <text x="85" y="46" font-family="Rajdhani,Arial,sans-serif" font-weight="700" font-size="44" letter-spacing="2" fill="url(#lg)">DESIGN</text></svg>
+    </div>
+    <h2>CTP — Controle de</h2>
+    <h2 style="color:var(--green)">Tráfego Pago</h2>
+    <div class="ctp-badge">Sincronização em tempo real</div>
+    <p>Para sincronizar entre celular, tablet e computador,<br>conecte ao <strong style="color:#555">Firebase</strong> gratuitamente.</p>
+    <div class="setup-steps">
+      <ol>
+        <li>Acesse <a href="https://console.firebase.google.com" target="_blank">console.firebase.google.com</a></li>
+        <li>Crie um projeto → <strong style="color:#555">Realtime Database</strong> → Criar banco</li>
+        <li>Em <strong style="color:#555">Regras</strong>, cole: <code>{"rules":{".read":true,".write":true}}</code></li>
+        <li>Copie a URL (ex: <code>https://meu-projeto-rtdb.firebaseio.com</code>)</li>
+      </ol>
+    </div>
+    <input class="setup-input" id="fb-url-input" type="url" placeholder="https://SEU-PROJETO-default-rtdb.firebaseio.com">
+    <button class="btn-setup" onclick="connectFirebase()">⚡ Conectar e Sincronizar</button>
+    <button class="btn-demo" onclick="useLocal()">Usar só neste aparelho (sem sincronização)</button>
+  </div>
+</div>
+
+<div id="sync-badge" class="offline"><div class="dot"></div><span id="sync-text">offline</span></div>
+
+<div class="page">
+  <div class="top-bar">
+    <div>
+      <div class="logo-wrap">
+        <svg height="38" viewBox="0 0 220 60" fill="none" xmlns="http://www.w3.org/2000/svg">  <defs><linearGradient id="lg" x1="0" y1="0" x2="220" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3dff1a"/><stop offset="100%" stop-color="#0a7a00"/></linearGradient></defs>  <rect x="2" y="4" width="7" height="52" rx="2" fill="url(#lg)"/>  <rect x="2" y="4" width="28" height="8" rx="2" fill="url(#lg)"/>  <rect x="2" y="24" width="21" height="8" rx="2" fill="url(#lg)"/>  <rect x="42" y="4" width="30" height="8" rx="2" fill="url(#lg)"/>  <rect x="42" y="4" width="7" height="28" rx="2" fill="url(#lg)"/>  <rect x="42" y="50" width="30" height="8" rx="2" fill="url(#lg)"/>  <rect x="65" y="4" width="7" height="54" rx="2" fill="url(#lg)"/>  <rect x="50" y="28" width="22" height="8" rx="2" fill="url(#lg)"/>  <text x="85" y="46" font-family="Rajdhani,Arial,sans-serif" font-weight="700" font-size="44" letter-spacing="2" fill="url(#lg)">DESIGN</text></svg>
+      </div>
+      <div class="app-title">
+        <span class="ctp">CTP</span>
+        <span class="ctp-sub">Controle de Tráfego Pago · Segunda-feira</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-edit" onclick="openEditor()">✏ Editar Clientes</button>
+      <button class="btn btn-danger" onclick="openReset()">↺ Resetar</button>
+      <button class="btn btn-outline" onclick="window.print()">⎙ Imprimir</button>
+      <button class="btn btn-ghost" onclick="changeDB()" title="Banco de dados">⚙</button>
+    </div>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-track"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+    <div class="progress-label"><strong id="prog-text">0%</strong> concluído</div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-label">Clientes</div><div class="stat-value" id="st-clients">—</div></div>
+    <div class="stat"><div class="stat-label">Marcações</div><div class="stat-value" id="st-checks">0</div></div>
+    <div class="stat"><div class="stat-label">Potencial</div><div class="stat-value" id="st-valor">—</div></div>
+    <div class="stat"><div class="stat-label">Concluído</div><div class="stat-value" id="st-pct">0%</div></div>
+  </div>
+
+  <div class="desktop-view">
+    <div class="table-head">
+      <div class="th">Segunda-feira</div>
+      <div class="th"><span class="wn">S1</span>Semana 01</div>
+      <div class="th"><span class="wn">S2</span>Semana 02</div>
+      <div class="th"><span class="wn">S3</span>Semana 03</div>
+      <div class="th"><span class="wn">S4</span>Semana 04</div>
+    </div>
+    <div id="desktop-board"></div>
+    <div class="totals-row">
+      <div class="totals-label">Totais por semana</div>
+      <div class="totals-cell" id="tot-s1"><div class="t-count">—</div><div class="t-val">—</div></div>
+      <div class="totals-cell" id="tot-s2"><div class="t-count">—</div><div class="t-val">—</div></div>
+      <div class="totals-cell" id="tot-s3"><div class="t-count">—</div><div class="t-val">—</div></div>
+      <div class="totals-cell" id="tot-s4"><div class="t-count">—</div><div class="t-val">—</div></div>
+    </div>
+  </div>
+
+  <div class="mobile-view" id="mobile-board"></div>
+
+  <div class="footer">
+    <div class="save-ind" id="save-ind">— aguardando —</div>
+    <div class="footer-brand" id="db-label">FG DESIGN · CTP v2.0</div>
+  </div>
+</div>
+
+<!-- MODAL RESET -->
+<div class="overlay" id="modal">
+  <div class="modal">
+    <h2>Resetar tudo?</h2>
+    <p>Todas as marcações serão apagadas.<br>Os clientes continuam cadastrados.</p>
+    <div class="modal-btns">
+      <button class="btn-cancel2" onclick="closeReset()">Cancelar</button>
+      <button class="btn-confirm2" onclick="confirmReset()">Confirmar reset</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDITOR PANEL -->
+<div id="editor-overlay">
+  <div class="editor-box">
+    <h2>✏ Editar Clientes</h2>
+    <div class="ed-sub">Adicione, edite ou remova clientes. Clique em S1–S4 para ativar/desativar semanas.</div>
+    <div id="editor-list"></div>
+
+    <div class="ed-add-row">
+      <input class="ed-field ed-name" id="new-name" type="text" placeholder="Nome do novo cliente">
+      <input class="ed-field ed-valor" id="new-valor" type="number" placeholder="R$ valor" min="0" step="0.01">
+      <input class="ed-field ed-tag" id="new-tag" type="text" placeholder="tag (ex: novo)">
+      <div class="ed-weeks">
+        <span class="ed-weeks-label">Semanas:</span>
+        <button class="ed-week-btn active" data-new-w="1">S1</button>
+        <button class="ed-week-btn active" data-new-w="2">S2</button>
+        <button class="ed-week-btn active" data-new-w="3">S3</button>
+        <button class="ed-week-btn active" data-new-w="4">S4</button>
+      </div>
+      <button class="btn btn-green" onclick="addClient()" style="padding:8px 16px">+ Adicionar</button>
+    </div>
+
+    <div class="ed-footer">
+      <button class="btn-cancel2" onclick="closeEditor()">Cancelar</button>
+      <button class="btn-save-ed" onclick="saveEditor()">💾 Salvar alterações</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── DEFAULT CLIENTS ──────────────────────────────
+const DEFAULT_CLIENTS=[
+  {name:'Govista',                    weeks:[1,2,3,4],boxes:10,valor:100.00},
+  {name:'Mimos Di Madame',            weeks:[1,2,3,4],boxes:10,valor:50.00},
+  {name:'Panificadora Isabelly',       weeks:[1,2,3,4],boxes:10,valor:100.00},
+  {name:'J&J Confecções',             weeks:[1,2,3,4],boxes:10,valor:100.00},
+  {name:'Geba',                        weeks:[1,3],    boxes:10,valor:50.00},
+  {name:'Dra Cássia',  tag:'xapuri',  weeks:[1,3],    boxes:10,valor:70.00},
+  {name:'Supermercado Colonos',        weeks:[1,3],    boxes:10,valor:70.00},
+  {name:'Hamburgueria Isabelly',       weeks:[1,3],    boxes:10,valor:50.00},
+  {name:'Restaurante Três Fronteiras', weeks:[1,2,3,4],boxes:10,valor:65.00},
+  {name:'Roke Soluções',              weeks:[1,3],    boxes:10,valor:70.00},
+  {name:'Estillus Country',           weeks:[1,2,3,4],boxes:10,valor:50.00},
+  {name:'Ponto Frio',                 weeks:[1,2,3,4],boxes:10,valor:75.00},
+  {name:'Acreano',                    weeks:[1,2,3,4],boxes:10,valor:75.00},
+];
+
+let CLIENTS=[...DEFAULT_CLIENTS];
+let state={checks:emptyChecks()};
+let firebaseURL=null,useFirebase=false,saveTimeout=null;
+
+function emptyChecks(){return CLIENTS.map(c=>[0,1,2,3].map(()=>Array(c.boxes||10).fill(false)))}
+function fmt(v){return 'R$ '+parseFloat(v).toFixed(2).replace('.',',')}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+// ── STORAGE ──────────────────────────────────────
+function loadLocal(){
+  try{
+    const r=localStorage.getItem('ctp_v2');
+    if(r){const d=JSON.parse(r);return d;}
+  }catch(e){}
+  return null;
+}
+function saveLocal(){localStorage.setItem('ctp_v2',JSON.stringify({clients:CLIENTS,state}))}
+
+async function loadFirebase(){
+  try{
+    setSyncBadge('saving','conectando...');
+    const r=await fetch(firebaseURL+'/ctp2.json');
+    const d=await r.json();
+    if(d&&d.clients){CLIENTS=d.clients;state=d.state||{checks:emptyChecks()};}
+    setSyncBadge('online','online');return true;
+  }catch(e){setSyncBadge('offline','erro');return false}
+}
+async function saveFirebase(){
+  if(!useFirebase)return;
+  setSyncBadge('saving','salvando...');
+  try{
+    await fetch(firebaseURL+'/ctp2.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({clients:CLIENTS,state})});
+    setSyncBadge('online','online');flashSave('✓ sincronizado');
+  }catch(e){setSyncBadge('offline','erro de sync');flashSave('! erro ao salvar')}
+}
+
+let pollInterval=null;
+function startPolling(){
+  if(pollInterval)clearInterval(pollInterval);
+  pollInterval=setInterval(async()=>{
+    if(!useFirebase)return;
+    try{const r=await fetch(firebaseURL+'/ctp2.json');const d=await r.json();if(d&&d.clients){CLIENTS=d.clients;state=d.state||{checks:emptyChecks()};render()}}catch(e){}
+  },8000);
+}
+
+function scheduleSave(){saveLocal();if(saveTimeout)clearTimeout(saveTimeout);saveTimeout=setTimeout(()=>saveFirebase(),600)}
+function setSyncBadge(cls,txt){document.getElementById('sync-badge').className=cls;document.getElementById('sync-text').textContent=txt}
+function flashSave(msg){const el=document.getElementById('save-ind');el.textContent=msg||'✓ salvo';el.classList.add('saved');setTimeout(()=>{el.textContent='— alterações salvas automaticamente —';el.classList.remove('saved')},2200)}
+
+// ── SETUP ────────────────────────────────────────
+function connectFirebase(){
+  let url=document.getElementById('fb-url-input').value.trim().replace(/\/$/,'');
+  if(!url.startsWith('https://')){alert('URL inválida. Use https://...');return}
+  firebaseURL=url;useFirebase=true;
+  localStorage.setItem('fb_url',url);
+  document.getElementById('db-label').textContent='🔥 '+url.replace('https://','');
+  document.getElementById('setup-screen').style.display='none';
+  loadFirebase().then(()=>{render();startPolling()});
+}
+function useLocal(){
+  useFirebase=false;setSyncBadge('saving','local');
+  const saved=loadLocal();
+  if(saved){if(saved.clients)CLIENTS=saved.clients;if(saved.state)state=saved.state;}
+  document.getElementById('db-label').textContent='FG DESIGN · CTP — modo local';
+  document.getElementById('setup-screen').style.display='none';
+  render();
+}
+function changeDB(){document.getElementById('setup-screen').style.display='flex'}
+
+window.addEventListener('DOMContentLoaded',()=>{
+  document.querySelectorAll('[data-new-w]').forEach(btn=>{
+    btn.addEventListener('click',()=>btn.classList.toggle('active'));
+  });
+  const saved=localStorage.getItem('fb_url');
+  if(saved){
+    document.getElementById('fb-url-input').value=saved;
+    firebaseURL=saved;useFirebase=true;
+    document.getElementById('db-label').textContent='🔥 '+saved.replace('https://','');
+    document.getElementById('setup-screen').style.display='none';
+    loadFirebase().then(()=>{render();startPolling()});
+  }
+});
+
+// ── RENDER ───────────────────────────────────────
+function render(){renderDesktop();renderMobile();renderStats()}
+
+function calcStats(){
+  let totalChecks=0,weekValor=[0,0,0,0],weekChecks=[0,0,0,0];
+  CLIENTS.forEach((c,ci)=>{
+    if(!state.checks[ci])return;
+    [0,1,2,3].forEach(wi=>{
+      if(!c.weeks.includes(wi+1)||!state.checks[ci][wi])return;
+      state.checks[ci][wi].forEach(v=>{if(v){totalChecks++;weekChecks[wi]++;weekValor[wi]+=c.valor/(c.boxes||10)}});
+    });
+  });
+  return{totalChecks,weekValor,weekChecks};
+}
+
+function renderStats(){
+  const{totalChecks,weekValor,weekChecks}=calcStats();
+  const possible=CLIENTS.reduce((a,c)=>a+c.weeks.length*(c.boxes||10),0);
+  const pct=possible?Math.round(totalChecks/possible*100):0;
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('prog-text').textContent=pct+'%';
+  document.getElementById('st-clients').textContent=CLIENTS.length;
+  document.getElementById('st-checks').textContent=totalChecks;
+  const pot=CLIENTS.reduce((a,c)=>a+c.valor*c.weeks.length,0);
+  document.getElementById('st-valor').textContent=fmt(pot);
+  document.getElementById('st-pct').textContent=pct+'%';
+  [0,1,2,3].forEach(wi=>{
+    const el=document.getElementById('tot-s'+(wi+1));
+    if(el)el.innerHTML=`<div class="t-count">${weekChecks[wi]} marcações</div><div class="t-val">${weekValor[wi]>0?fmt(weekValor[wi]):'—'}</div>`;
+  });
+}
+
+function renderDesktop(){
+  const board=document.getElementById('desktop-board');
+  board.innerHTML='';
+  CLIENTS.forEach((client,ci)=>{
+    if(!state.checks[ci])state.checks[ci]=[0,1,2,3].map(()=>Array(client.boxes||10).fill(false));
+    const row=document.createElement('div');row.className='client-row';row.style.animationDelay=(ci*.03)+'s';
+    let done=true;client.weeks.forEach(w=>{if(!state.checks[ci][w-1]||state.checks[ci][w-1].some(v=>!v))done=false});
+    if(done)row.classList.add('all-done');
+    const nc=document.createElement('div');nc.className='client-name-cell';
+    nc.innerHTML=`<strong>${esc(client.name)}</strong>${client.tag?`<span class="tag">${esc(client.tag)}</span>`:''}`;
+    row.appendChild(nc);
+    [0,1,2,3].forEach(wi=>{
+      const active=client.weeks.includes(wi+1);
+      const cell=document.createElement('div');cell.className='week-cell'+(active?'':' inactive');
+      if(active){
+        if(!state.checks[ci][wi])state.checks[ci][wi]=Array(client.boxes||10).fill(false);
+        const cd=document.createElement('div');cd.className='checks';
+        state.checks[ci][wi].forEach((v,bi)=>{
+          const b=document.createElement('div');b.className='ck'+(v?' checked':'');
+          b.addEventListener('click',()=>toggle(ci,wi,bi));cd.appendChild(b);
+        });
+        cell.innerHTML=`<div class="cell-info"><span class="traffic-label">Tráfego</span><span class="valor">${fmt(client.valor)}</span></div>`;
+        cell.insertBefore(cd,cell.firstChild);
+      }else{
+        cell.innerHTML=`<div style="height:20px;background:#151515;border-radius:3px"></div><div class="cell-info"><span class="traffic-label" style="color:#1a1a1a">—</span></div>`;
+      }
+      row.appendChild(cell);
+    });
+    board.appendChild(row);
+  });
+}
+
+function renderMobile(){
+  const board=document.getElementById('mobile-board');
+  const openSet=new Set();
+  board.querySelectorAll('.m-client-header.open').forEach(h=>openSet.add(h.dataset.ci));
+  board.innerHTML='';
+  CLIENTS.forEach((client,ci)=>{
+    if(!state.checks[ci])state.checks[ci]=[0,1,2,3].map(()=>Array(client.boxes||10).fill(false));
+    const card=document.createElement('div');card.className='m-client-card';card.style.animationDelay=(ci*.025)+'s';
+    let done=true;client.weeks.forEach(w=>{if(!state.checks[ci][w-1]||state.checks[ci][w-1].some(v=>!v))done=false});
+    const isOpen=openSet.has(String(ci));
+    const header=document.createElement('div');
+    header.className='m-client-header'+(done?' done':'')+(isOpen?' open':'');
+    header.dataset.ci=ci;
+    header.innerHTML=`<div><div class="m-client-name">${esc(client.name)}${client.tag?`<span class="m-tag">${esc(client.tag)}</span>`:''}</div></div><span class="m-arrow">▼</span>`;
+    const weeksDiv=document.createElement('div');weeksDiv.className='m-weeks'+(isOpen?' open':'');
+    header.addEventListener('click',()=>{header.classList.toggle('open');weeksDiv.classList.toggle('open')});
+    [0,1,2,3].forEach(wi=>{
+      const active=client.weeks.includes(wi+1);
+      const wr=document.createElement('div');wr.className='m-week-row';
+      const lbl=document.createElement('div');lbl.className='m-week-label';lbl.textContent='S'+(wi+1);wr.appendChild(lbl);
+      const cnt=document.createElement('div');cnt.className='m-week-content';
+      if(active){
+        if(!state.checks[ci][wi])state.checks[ci][wi]=Array(client.boxes||10).fill(false);
+        const cd=document.createElement('div');cd.className='m-checks';
+        state.checks[ci][wi].forEach((v,bi)=>{
+          const b=document.createElement('div');b.className='ck-m'+(v?' checked':'');
+          b.addEventListener('click',()=>toggle(ci,wi,bi));cd.appendChild(b);
+        });
+        cnt.appendChild(cd);
+        const inf=document.createElement('div');inf.style.cssText='display:flex;align-items:center';
+        inf.innerHTML=`<span class="m-traffic">Tráfego</span><span class="m-valor">${fmt(client.valor)}</span>`;
+        cnt.appendChild(inf);
+      }else{cnt.innerHTML=`<div class="m-week-inactive">Não atendido esta semana</div>`}
+      wr.appendChild(cnt);weeksDiv.appendChild(wr);
+    });
+    card.appendChild(header);card.appendChild(weeksDiv);board.appendChild(card);
+  });
+}
+
+function toggle(ci,wi,bi){
+  if(!state.checks[ci])state.checks[ci]=[0,1,2,3].map(()=>Array(CLIENTS[ci].boxes||10).fill(false));
+  state.checks[ci][wi][bi]=!state.checks[ci][wi][bi];
+  scheduleSave();render();
+}
+
+// ── RESET ────────────────────────────────────────
+function openReset(){document.getElementById('modal').classList.add('open')}
+function closeReset(){document.getElementById('modal').classList.remove('open')}
+function confirmReset(){state.checks=emptyChecks();scheduleSave();render();closeReset()}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeReset()});
+
+// ── EDITOR ───────────────────────────────────────
+let editorData=[];
+
+function openEditor(){
+  editorData=CLIENTS.map(c=>({...c,weeks:[...c.weeks]}));
+  renderEditorList();
+  document.getElementById('editor-overlay').classList.add('open');
+}
+function closeEditor(){document.getElementById('editor-overlay').classList.remove('open')}
+
+function renderEditorList(){
+  const list=document.getElementById('editor-list');
+  list.innerHTML='';
+  editorData.forEach((c,i)=>{
+    const row=document.createElement('div');row.className='client-edit-row';
+    const wBtns=[1,2,3,4].map(w=>`<button class="ed-week-btn${c.weeks.includes(w)?' active':''}" onclick="toggleEdWeek(${i},${w})" type="button">S${w}</button>`).join('');
+    row.innerHTML=`
+      <input class="ed-field ed-name" type="text" value="${esc(c.name)}" oninput="editorData[${i}].name=this.value" placeholder="Nome">
+      <input class="ed-field ed-valor" type="number" value="${c.valor}" oninput="editorData[${i}].valor=parseFloat(this.value)||0" placeholder="Valor" min="0" step="0.01">
+      <input class="ed-field ed-tag" type="text" value="${c.tag||''}" oninput="editorData[${i}].tag=this.value.trim()||undefined" placeholder="Tag">
+      <span class="ed-weeks-label">Semanas:</span>
+      <div class="ed-weeks" id="ed-weeks-${i}">${wBtns}</div>
+      <button class="ed-del" onclick="removeClient(${i})" type="button" title="Remover">✕</button>
+    `;
+    list.appendChild(row);
+  });
+}
+
+function toggleEdWeek(ci,w){
+  const c=editorData[ci];
+  const idx=c.weeks.indexOf(w);
+  if(idx>-1)c.weeks.splice(idx,1);else c.weeks.push(w);
+  c.weeks.sort((a,b)=>a-b);
+  renderEditorList();
+}
+
+function removeClient(i){
+  if(confirm(`Remover "${editorData[i].name}"?`)){
+    editorData.splice(i,1);
+    renderEditorList();
+  }
+}
+
+function addClient(){
+  const name=document.getElementById('new-name').value.trim();
+  const valor=parseFloat(document.getElementById('new-valor').value)||0;
+  const tag=document.getElementById('new-tag').value.trim();
+  if(!name){document.getElementById('new-name').focus();return}
+  const weeks=[];
+  document.querySelectorAll('[data-new-w].active').forEach(b=>weeks.push(parseInt(b.dataset.newW)));
+  if(!weeks.length){alert('Selecione ao menos uma semana');return}
+  weeks.sort((a,b)=>a-b);
+  editorData.push({name,weeks,boxes:10,valor,...(tag?{tag}:{})});
+  document.getElementById('new-name').value='';
+  document.getElementById('new-valor').value='';
+  document.getElementById('new-tag').value='';
+  renderEditorList();
+}
+
+function saveEditor(){
+  if(editorData.some(c=>!c.name.trim())){alert('Preencha o nome de todos os clientes');return}
+  if(editorData.some(c=>!c.weeks.length)){alert('Todo cliente precisa de ao menos uma semana');return}
+  // Rebuild checks preserving existing marks where possible
+  const oldClients=CLIENTS;
+  const oldChecks=state.checks;
+  CLIENTS=editorData.map(c=>({...c,boxes:10}));
+  const newChecks=CLIENTS.map((c,ni)=>{
+    const oi=oldClients.findIndex(o=>o.name===c.name);
+    if(oi>-1&&oldChecks[oi]){
+      return [0,1,2,3].map(wi=>oldChecks[oi][wi]?[...oldChecks[oi][wi]]:Array(10).fill(false));
+    }
+    return [0,1,2,3].map(()=>Array(10).fill(false));
+  });
+  state.checks=newChecks;
+  scheduleSave();
+  render();
+  closeEditor();
+}
+</script>
+</body>
+</html>
