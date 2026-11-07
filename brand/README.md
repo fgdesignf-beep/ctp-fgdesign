@@ -25,8 +25,7 @@ versões de cor, área de proteção, cores, tipografia, aplicações e usos pro
 
 | Nome | HEX | RGB |
 | --- | --- | --- |
-| Verde FG | `#00FF00` | 0 255 0 |
-| Verde FG escuro (só fundo claro) | `#009900` | 0 153 0 |
+| Verde FG | `#1DB300` | 29 179 0 |
 | Preto FG | `#0A0A0A` | 10 10 10 |
 | Branco | `#FFFFFF` | 255 255 255 |
 
@@ -40,5 +39,5 @@ versões de cor, área de proteção, cores, tipografia, aplicações e usos pro
 - `svg/favicon.svg`: ícone de aba do navegador
 - `png/`: exportações de 1080 px a 2000 px com fundo transparente
 
-**Negativo** é para fundo escuro (versão preferencial); **positivo** é para fundo claro e usa o verde escuro, porque o verde puro some no branco.
+**Negativo** é para fundo escuro (versão preferencial); **positivo** é para fundo claro.
 Nos SVGs o texto já está convertido em curvas, então não é preciso ter a fonte instalada.
