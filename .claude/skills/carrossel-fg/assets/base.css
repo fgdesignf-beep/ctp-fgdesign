@@ -1,0 +1,20 @@
+@font-face{font-family:Rajdhani;font-weight:500;src:url(fontes/rajdhani-latin-500-normal.woff2)}
+@font-face{font-family:Rajdhani;font-weight:600;src:url(fontes/rajdhani-latin-600-normal.woff2)}
+@font-face{font-family:Rajdhani;font-weight:700;src:url(fontes/rajdhani-latin-700-normal.woff2)}
+@font-face{font-family:"Exo 2";font-weight:400;src:url(fontes/exo-2-latin-400-normal.woff2)}
+@font-face{font-family:"Exo 2";font-weight:500;src:url(fontes/exo-2-latin-500-normal.woff2)}
+@font-face{font-family:"Exo 2";font-weight:700;src:url(fontes/exo-2-latin-700-normal.woff2)}
+:root{--preto:#080808;--grafite:#1B1E1B;--mata:#0A2A0C;--verde:#1DB300;--lima:#5BEA2A;--papel:#EEF2EA;
+--metal:linear-gradient(135deg,#1DB300 0%,#5BEA2A 38%,#23900C 68%,#7CFF3A 100%)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#333;font-family:"Exo 2",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--preto);color:var(--papel);margin-bottom:40px}
+.slide.story{height:1920px}
+.papel{background:var(--papel);color:var(--preto)}.lima{background:var(--lima);color:var(--preto)}.mata{background:var(--mata);color:var(--papel)}
+.abs{position:absolute}
+h1,h2,.t{font-family:Rajdhani,sans-serif;font-weight:700;text-transform:uppercase;line-height:.95;letter-spacing:-.02em;white-space:nowrap}
+p{font-size:42px;line-height:1.32;font-weight:500;text-wrap:pretty}
+.topo{position:absolute;left:80px;right:80px;top:72px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.topo fg-simbolo{width:56px}.topo b{font:600 36px Rajdhani,sans-serif}
+fg-simbolo,fg-logo{display:block}
+@media print{body{background:none}.slide{margin:0;break-after:page;break-inside:avoid}}

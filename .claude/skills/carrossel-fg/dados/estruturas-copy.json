@@ -1,0 +1,49 @@
+[
+  {
+    "id": "teste",
+    "laminas": [
+      "desafio",
+      "como fazer",
+      "resultado que incomoda",
+      "peça 1",
+      "peça 2",
+      "peça 3",
+      "convite"
+    ]
+  },
+  {
+    "id": "crenca-quebrada",
+    "laminas": [
+      "negação da crença",
+      "princípio",
+      "exemplo concreto",
+      "atalho prático",
+      "como medir",
+      "convite"
+    ]
+  },
+  {
+    "id": "antes-depois",
+    "laminas": [
+      "resultado",
+      "ponto de partida",
+      "decisão 1",
+      "decisão 2",
+      "peça final",
+      "convite"
+    ],
+    "exige": "caso real"
+  },
+  {
+    "id": "produto",
+    "laminas": [
+      "produto enorme",
+      "o que tem dentro",
+      "como se usa",
+      "variações",
+      "preço ou condição",
+      "onde pedir"
+    ],
+    "exige": "dados do cliente"
+  }
+]

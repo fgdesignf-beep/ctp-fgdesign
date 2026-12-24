@@ -1,0 +1,392 @@
+{
+  "fonte": "cronograma padrão de grs.html; segmento deduzido só quando está no nome",
+  "clientes": [
+    {
+      "nome": "Govista",
+      "segmento": "a confirmar",
+      "semana": {
+        "seg": [
+          "FEED"
+        ],
+        "ter": [
+          "STORIES"
+        ],
+        "qua": [
+          "STORIES",
+          "GRAVAÇÃO DE VÍDEO"
+        ],
+        "qui": [
+          "FEED"
+        ],
+        "sex": [
+          "REELS"
+        ]
+      },
+      "cores": null,
+      "fontes": null,
+      "logo": null,
+      "fotos": null
+    },
+    {
+      "nome": "Mimos Di Madame",
+      "segmento": "a confirmar",
+      "semana": {
+        "ter": [
+          "FEED"
+        ],
+        "qua": [
+          "REELS",
+          "GRAVAÇÃO DE VÍDEO"
+        ],
+        "qui": [
+          "STORIES"
+        ],
+        "sex": [
+          "REELS"
+        ]
+      },
+      "cores": null,
+      "fontes": null,
+      "logo": null,
+      "fotos": null
+    },
+    {
+      "nome": "Panificadora Isabelly",
+      "segmento": "padaria",
+      "semana": {
+        "seg": [
+          "FEED"
+        ],
+        "ter": [
+          "STORIES"
+        ],
+        "qua": [
+          "STORIES"
+        ],
+        "qui": [
+          "FEED"
+        ],
+        "sex": [
+          "REELS",
+          "GRAVAÇÃO DE VÍDEO"
+        ]
+      },
+      "cores": null,
+      "fontes": null,
+      "logo": null,
+      "fotos": null
+    },
+    {
+      "nome": "J&J Confecções",
+      "segmento": "confecção",
+      "semana": {
+        "seg": [
+          "STORIES"
+        ],
+        "ter": [
+          "FEED"
+        ],
+        "qua": [
+          "STORIES"
+        ],
+        "qui": [
+          "CARROSSEL",
+          "GRAVAÇÃO DE VÍDEO"
+        ],
+        "sex": [
+          "REELS"
+        ]
+      },
+      "cores": null,
+      "fontes": null,
+      "logo": null,
+      "fotos": null
+    },
+    {
+      "nome": "Geba",
+      "segmento": "a confirmar",
+      "semana": {
+        "seg": [
+          "STORIES"
+        ],
+        "ter": [
+          "STORIES",
+          "GRAVAÇÃO DE VÍDEO"
+        ],
+        "qua": [
+          "STORIES"
+        ],
+        "qui": [
+          "REELS"
+        ],
+        "sex": [
+          "CARROSSEL"
+        ]
+      },
+      "cores": null,
+      "fontes": null,
+      "logo": null,
+      "fotos": null
+    },
+    {
+      "nome": "Dra Cássia",
+      "segmento": "a confirmar",
+      "semana": {
+        "seg": [
+          "FEED"
+        ],
+        "ter": [
+          "STORIES"
+        ],
+        "qua": [
+          "FEED"
+        ],
+        "qui": [
+          "STORIES"
+        ],
+        "sex": [
+          "REELS"
+        ]
+      },
+      "cores": null,
+      "fontes": null,
+      "logo": null,
+      "fotos": null
+    },
+    {
+      "nome": "Papelaria Dom Bosco",
+      "segmento": "papelaria",
+      "semana": {
+        "seg": [
+          "FEED"
+        ],
+        "ter": [
+          "STORIES"
+        ],
+        "qua": [
+          "STORIES"
+        ],
+        "qui": [
+          "REELS"
+        ],
+        "sex": [
+          "REELS"
+        ]
+      },
+      "cores": null,
+      "fontes": null,
+      "logo": null,
+      "fotos": null
+    },
+    {
+      "nome": "Supermercado Colonos",
+      "segmento": "supermercado",
+      "semana": {
+        "seg": [
+          "FEED"
+        ],
+        "ter": [
+          "STORIES"
+        ],
+        "qua": [
+          "STORIES"
+        ],
+        "qui": [
+          "FEED",
+          "GRAVAÇÃO DE VÍDEO"
+        ],
+        "sex": [
+          "REELS"
+        ]
+      },
+      "cores": null,
+      "fontes": null,
+      "logo": null,
+      "fotos": null
+    },
+    {
+      "nome": "Hamburgueria Isabelly",
+      "segmento": "hamburgueria",
+      "semana": {
+        "seg": [
+          "FEED"
+        ],
+        "ter": [
+          "STORIES"
+        ],
+        "qua": [
+          "FEED"
+        ],
+        "qui": [
+          "STORIES"
+        ],
+        "sex": [
+          "REELS"
+        ]
+      },
+      "cores": null,
+      "fontes": null,
+      "logo": null,
+      "fotos": null
+    },
+    {
+      "nome": "Pizzaria Três Fronteiras",
+      "segmento": "pizzaria",
+      "semana": {
+        "seg": [
+          "STORIES"
+        ],
+        "ter": [
+          "FEED"
+        ],
+        "qua": [
+          "STORIES"
+        ],
+        "qui": [
+          "STORIES"
+        ],
+        "sex": [
+          "REELS"
+        ],
+        "dom": [
+          "GRAVAÇÃO DE VÍDEO"
+        ]
+      },
+      "cores": null,
+      "fontes": null,
+      "logo": null,
+      "fotos": null
+    },
+    {
+      "nome": "Restaurante Três Fronteiras",
+      "segmento": "restaurante",
+      "semana": {
+        "seg": [
+          "STORIES"
+        ],
+        "ter": [
+          "STORIES"
+        ],
+        "qua": [
+          "STORIES"
+        ],
+        "qui": [
+          "FEED"
+        ],
+        "sex": [
+          "REELS"
+        ],
+        "sab": [
+          "GRAVAÇÃO DE VÍDEO"
+        ]
+      },
+      "cores": null,
+      "fontes": null,
+      "logo": null,
+      "fotos": null
+    },
+    {
+      "nome": "Roke Soluções",
+      "segmento": "a confirmar",
+      "semana": {
+        "seg": [
+          "STORIES"
+        ],
+        "ter": [
+          "FEED"
+        ],
+        "qua": [
+          "STORIES"
+        ],
+        "qui": [
+          "FEED"
+        ],
+        "sex": [
+          "REELS"
+        ]
+      },
+      "cores": null,
+      "fontes": null,
+      "logo": null,
+      "fotos": null
+    },
+    {
+      "nome": "Ponto Frio",
+      "segmento": "a confirmar",
+      "semana": {
+        "seg": [
+          "STORIES"
+        ],
+        "ter": [
+          "STORIES"
+        ],
+        "qua": [
+          "FEED"
+        ],
+        "qui": [
+          "REELS"
+        ],
+        "sex": [
+          "REELS",
+          "GRAVAÇÃO DE VÍDEO"
+        ]
+      },
+      "cores": null,
+      "fontes": null,
+      "logo": null,
+      "fotos": null
+    },
+    {
+      "nome": "Estillus Country",
+      "segmento": "a confirmar",
+      "semana": {
+        "seg": [
+          "STORIES"
+        ],
+        "ter": [
+          "STORIES",
+          "GRAVAÇÃO DE VÍDEO"
+        ],
+        "qua": [
+          "FEED"
+        ],
+        "qui": [
+          "STORIES"
+        ],
+        "sex": [
+          "REELS"
+        ]
+      },
+      "cores": null,
+      "fontes": null,
+      "logo": null,
+      "fotos": null
+    },
+    {
+      "nome": "Acreano",
+      "segmento": "a confirmar",
+      "semana": {
+        "seg": [
+          "STORIES"
+        ],
+        "ter": [
+          "FEED"
+        ],
+        "qua": [
+          "FEED",
+          "GRAVAÇÃO DE VÍDEO"
+        ],
+        "qui": [
+          "STORIES"
+        ],
+        "sex": [
+          "REELS"
+        ]
+      },
+      "cores": null,
+      "fontes": null,
+      "logo": null,
+      "fotos": null
+    }
+  ]
+}

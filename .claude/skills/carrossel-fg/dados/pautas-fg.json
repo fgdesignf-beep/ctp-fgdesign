@@ -1,0 +1,72 @@
+[
+  {
+    "titulo": "Troque o logo. Alguém nota?",
+    "formato": "carrossel",
+    "estrutura": "teste",
+    "linguagem": "bloco",
+    "status": "pronto"
+  },
+  {
+    "titulo": "Postar todo dia não é plano",
+    "formato": "carrossel",
+    "estrutura": "crenca-quebrada",
+    "linguagem": "agenda",
+    "status": "pronto"
+  },
+  {
+    "titulo": "Tráfego traz. Design segura.",
+    "formato": "feed",
+    "estrutura": "-",
+    "linguagem": "fluxo",
+    "status": "pronto"
+  },
+  {
+    "titulo": "Autêntica não se copia",
+    "formato": "feed",
+    "estrutura": "-",
+    "linguagem": "objeto",
+    "status": "pronto"
+  },
+  {
+    "titulo": "Sua marca não nasceu de template",
+    "formato": "story",
+    "estrutura": "-",
+    "linguagem": "monumento",
+    "status": "pronto"
+  },
+  {
+    "titulo": "Impulsionar não é anunciar",
+    "formato": "carrossel",
+    "estrutura": "crenca-quebrada",
+    "linguagem": "fluxo",
+    "status": "ideia"
+  },
+  {
+    "titulo": "O que levar no dia da gravação",
+    "formato": "carrossel",
+    "estrutura": "teste",
+    "linguagem": "agenda",
+    "status": "ideia"
+  },
+  {
+    "titulo": "Seu cardápio vende ou só lista?",
+    "formato": "carrossel",
+    "estrutura": "teste",
+    "linguagem": "objeto",
+    "status": "ideia"
+  },
+  {
+    "titulo": "Como nasce uma marca na FG",
+    "formato": "carrossel",
+    "estrutura": "antes-depois",
+    "linguagem": "bloco",
+    "status": "precisa de caso real"
+  },
+  {
+    "titulo": "Cinco segundos para entender sua fachada",
+    "formato": "carrossel",
+    "estrutura": "teste",
+    "linguagem": "monumento",
+    "status": "ideia"
+  }
+]

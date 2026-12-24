@@ -1,0 +1,28 @@
+{
+  "nome": "FG Design",
+  "assinatura": "Solução em design para marcas autênticas",
+  "servicos": [
+    "Gestão de redes sociais (GRS)",
+    "Controle de tráfego pago (CTP)",
+    "Design"
+  ],
+  "cores": {
+    "preto": "#080808",
+    "grafite": "#1B1E1B",
+    "mata": "#0A2A0C",
+    "verde": "#1DB300",
+    "lima": "#5BEA2A",
+    "papel": "#EEF2EA"
+  },
+  "metal": "linear-gradient(135deg,#1DB300 0%,#5BEA2A 38%,#23900C 68%,#7CFF3A 100%)",
+  "fontes": {
+    "titulo": "Rajdhani 700, caixa alta",
+    "texto": "Exo 2 500"
+  },
+  "logo": "Vetorizado a partir do PNG de 420 px embutido em grs.html. Trocar pelo vetor original quando houver.",
+  "a_confirmar": [
+    "@ do Instagram",
+    "telefone/WhatsApp",
+    "cidade"
+  ]
+}

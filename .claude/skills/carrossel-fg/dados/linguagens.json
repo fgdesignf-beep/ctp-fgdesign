@@ -1,0 +1,44 @@
+[
+  {
+    "id": "bloco",
+    "quando": "identidade, posicionamento",
+    "recurso": "grade de blocos arredondados tirada do símbolo; um bloco verde quebra a repetição",
+    "exemplo": "artes/01-teste-do-logo"
+  },
+  {
+    "id": "agenda",
+    "quando": "método, rotina, passo a passo",
+    "recurso": "faixas de borda a borda, quadradinhos de marcação, uma linha por item",
+    "exemplo": "artes/02-semana-com-funcao"
+  },
+  {
+    "id": "fluxo",
+    "quando": "tráfego, resultado, processo",
+    "recurso": "linhas finas que convergem para uma massa de cor",
+    "exemplo": "artes/03-trafego"
+  },
+  {
+    "id": "objeto",
+    "quando": "frase de efeito, provocação",
+    "recurso": "um objeto familiar enorme, uma parte dele em verde metálico",
+    "exemplo": "artes/04-ctrl-c"
+  },
+  {
+    "id": "monumento",
+    "quando": "institucional, story, capa",
+    "recurso": "símbolo gigante sangrando a página",
+    "exemplo": "artes/05-story-template"
+  },
+  {
+    "id": "produto-heroi",
+    "quando": "comida, bebida, varejo (clientes)",
+    "recurso": "foto recortada sobre cor chapada tirada do produto; nome atrás dele",
+    "exige": "foto real do cliente"
+  },
+  {
+    "id": "retrato-duotone",
+    "quando": "profissional liberal, especialista (clientes)",
+    "recurso": "retrato em duas cores da marca, título na base",
+    "exige": "foto real e autorizada"
+  }
+]
