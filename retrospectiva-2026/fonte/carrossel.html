@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Retrospectiva 2026 · FG Design</title><style>
+@font-face{font-family:Exo;src:url(exo2.woff2);font-weight:100 900}
+*{margin:0;box-sizing:border-box}body{display:flex;width:7560px;background:#060606;font-family:Exo,sans-serif;color:#fff}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;flex:none;background:radial-gradient(ellipse 760px 560px at 50% 72%,#0c3a06 0,#081c06 45%,#060606 100%)}
+.s.v{background:#1db300;color:#060606}
+.top{position:absolute;left:84px;right:84px;top:78px;height:64px;display:flex;justify-content:space-between;align-items:center;font-size:34px;font-weight:600}
+.top img{width:232px;mix-blend-mode:screen}.v .top .l{background:#060606;border-radius:12px;padding:12px 16px 8px}.v .top img{display:block;width:210px}
+h1{position:absolute;left:80px;top:196px;width:940px;font-size:112px;line-height:1.02;font-weight:800;letter-spacing:-.03em}
+p{position:absolute;left:84px;width:850px;font-size:42px;line-height:1.32;font-weight:500;color:#dcebdc}.v p{color:#060606;font-weight:600}
+svg{position:absolute;inset:0}.t{fill:none;stroke:#2bd60a;stroke-width:18;stroke-linecap:round;stroke-linejoin:round}.v .t{stroke:#060606}.a{fill:#fff}
+h1,p{text-wrap:balance}
+</style></head><body><script>
+const two=x=>`C ${x+10} 690 ${x+185} 670 ${x+190} 800 C ${x+193} 895 ${x+70} 985 ${x+5} 1100 C ${x+70} 1078 ${x+130} 1106 ${x+200} 1100`;
+// "202" em um traço só; termina na base do segundo 2
+const n202=`${two(85)} C 330 1096 300 1106 390 1106 C 470 1106 500 1010 500 895 C 500 780 460 705 400 705 C 340 705 300 780 300 895 C 300 1010 335 1106 400 1106 C 500 1106 525 900 540 800 ${two(540)}`;
+const S=[
+["Nosso 2026 em uma linha só.","",`M 85 800 ${n202} C 850 1100 900 830 935 712 C 850 740 785 880 785 995 C 785 1065 825 1108 880 1108 C 940 1108 975 1060 975 1003 C 975 940 935 902 880 902 C 830 902 785 940 785 995 C 785 1110 880 1200 1080 1200`],
+["Teve ideia que virou marca.","No papel, na tela e do jeito de cada cliente.",`M 0 1200 C 90 1200 200 1215 270 1190 L 425 1145 L 320 1035 L 270 1190 L 320 1035 L 700 680 L 805 790 L 425 1145 C 520 1235 760 1200 1080 1200`],
+["Teve feed, stories, reels e carrossel.","Semana após semana, com cronograma na mão.",`M 0 1200 H 640 Q 700 1200 700 1140 V 740 Q 700 680 640 680 H 440 Q 380 680 380 740 V 1140 Q 380 1200 440 1200 H 1080`,`<rect class="a" x="425" y="735" width="105" height="180" rx="14"/><rect class="a" x="550" y="735" width="105" height="105" rx="14"/><rect class="a" x="425" y="935" width="105" height="105" rx="14"/><rect class="a" x="550" y="860" width="105" height="180" rx="14"/><path d="M585 922 v56 l46 -28z" fill="#0c3a06"/><rect class="a" x="490" y="1100" width="100" height="12" rx="6"/>`],
+["Teve câmera ligada.","Gravamos para mostrar quem faz cada marca acontecer.",`M 0 1200 H 610 Q 670 1200 670 1140 V 1030 L 860 1140 V 740 L 670 850 V 740 Q 670 680 610 680 H 260 Q 200 680 200 740 V 1140 Q 200 1200 260 1200 H 1080`,`<circle class="a" cx="435" cy="940" r="76"/><circle cx="435" cy="940" r="34" fill="#1db300"/>`],
+["Teve anúncio no ar.","Tráfego pago acompanhado de perto, para cada marca encontrar o seu público.",`M 0 1200 H 620 L 553 1062 L 460 1140 V 765 L 743 1031 L 617 1042 L 682 1174 L 620 1200 H 1080`,`<g stroke="#fff" stroke-width="18" stroke-linecap="round"><path d="M400 715 L 362 677 M 385 780 H 332 M 460 698 V 645 M 520 715 L 558 677"/></g>`],
+["E teve gente. Obrigado!","A cada cliente, parceiro e pessoa da equipe que fez parte desse traço.",`M 0 1200 C 260 1200 430 1230 540 1200 C 700 1100 830 980 830 840 C 830 660 610 620 540 790 C 470 620 250 660 250 840 C 250 980 380 1100 540 1200 C 650 1230 820 1200 1080 1200`,``,"v"],
+["A linha continua.","Que venha 2027, com mais marcas autênticas.",`M 0 1200 C 40 1200 60 1153 90 1100 C 155 985 278 895 275 800 C 270 670 95 690 85 800 ${n202} C 780 1096 815 1100 850 1100 C 860 960 930 850 975 718 C 910 735 860 735 795 718 C 860 735 910 735 975 718 C 930 850 860 960 850 1100 C 846 1180 950 1200 1080 1200`]];
+S.forEach(([h,p,d,x="",c=""])=>document.body.insertAdjacentHTML('beforeend',`<section class="s ${c}"><svg viewBox="0 0 1080 1350"><path class="t" d="${d}"/>${x}</svg><div class="top"><span>Retrospectiva 2026</span><span class="l"><img src="logo.png"></span></div><h1>${h}</h1><p>${p}</p></section>`));
+document.fonts.ready.then(()=>document.querySelectorAll('.s').forEach(s=>{const h=s.querySelector('h1');s.querySelector('p').style.top=h.offsetTop+h.offsetHeight+22+'px'}));
+</script></body></html>
